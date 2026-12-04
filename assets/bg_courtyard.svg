@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#080f11"/><stop offset=".45" stop-color="#12201f"/>
+    <stop offset=".72" stop-color="#1d2d29"/><stop offset="1" stop-color="#141f1d"/>
+  </linearGradient>
+  <radialGradient id="moon"><stop offset="0" stop-color="#ece7d4" stop-opacity=".95"/>
+    <stop offset=".35" stop-color="#d8d8c4" stop-opacity=".55"/><stop offset="1" stop-color="#d8d8c4" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lan"><stop offset="0" stop-color="#ffc98a" stop-opacity=".95"/>
+    <stop offset=".28" stop-color="#e8834a" stop-opacity=".55"/><stop offset="1" stop-color="#d95c30" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a3833"/><stop offset=".6" stop-color="#1b2723"/><stop offset="1" stop-color="#101917"/>
+  </linearGradient>
+  <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#202a29"/><stop offset=".5" stop-color="#151d1c"/><stop offset="1" stop-color="#0c1212"/>
+  </linearGradient>
+  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1b2a27"/><stop offset=".4" stop-color="#14201e"/><stop offset="1" stop-color="#080e0d"/>
+  </linearGradient>
+  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#172422" stop-opacity=".9"/><stop offset="1" stop-color="#0c1514" stop-opacity=".2"/>
+  </linearGradient>
+  <filter id="blur18"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="blur40"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+  </filter>
+</defs>
+
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1180" cy="175" r="230" fill="url(#moon)" filter="url(#blur18)"/>
+<circle cx="1180" cy="175" r="64" fill="#e6e0cc" opacity=".55"/>
+
+<!-- 远山 -->
+<path d="M0,470 C180,405 300,455 430,420 C560,385 660,445 800,430 C950,414 1060,460 1200,430 C1320,405 1450,445 1600,415 L1600,560 L0,560 Z" fill="url(#hill)" opacity=".8"/>
+<path d="M0,520 C200,480 340,515 500,495 C680,472 820,520 980,505 C1140,490 1340,525 1600,495 L1600,620 L0,620 Z" fill="#0e1817" opacity=".55"/>
+
+<!-- 左侧院墙与月洞门 -->
+<path d="M0,352 L720,352 L720,760 L0,760 Z" fill="url(#wall)"/>
+<path d="M-20,352 C120,300 300,318 420,300 C540,282 640,300 740,286 L740,352 L-20,352 Z" fill="url(#roof)"/>
+<path d="M-20,352 C120,300 300,318 420,300 C540,282 640,300 740,286" stroke="#3d4a44" stroke-width="4" fill="none" opacity=".5"/>
+<path d="M120,352 L120,760 M300,352 L300,760 M480,352 L480,760 M660,352 L660,760" stroke="#0d1614" stroke-width="2" opacity=".35"/>
+<circle cx="330" cy="610" r="140" fill="#0a1110"/>
+<circle cx="330" cy="610" r="140" fill="none" stroke="#3a4842" stroke-width="10"/>
+<circle cx="330" cy="610" r="152" fill="none" stroke="#222e2a" stroke-width="6"/>
+
+<!-- 右侧主楼与飞檐 -->
+<path d="M880,300 L1600,300 L1600,900 L880,900 Z" fill="#141e1c"/>
+<path d="M850,300 C960,248 1080,270 1200,236 C1330,200 1470,244 1620,214 L1620,318 L850,318 Z" fill="url(#roof)"/>
+<path d="M850,300 C960,248 1080,270 1200,236 C1330,200 1470,244 1620,214" stroke="#46524b" stroke-width="5" fill="none" opacity=".45"/>
+<path d="M900,318 L1600,318" stroke="#0a1010" stroke-width="8" opacity=".7"/>
+<!-- 木格窗 -->
+<g opacity=".55">
+  <rect x="980" y="400" width="170" height="230" fill="#0b1211" stroke="#3a453f" stroke-width="6"/>
+  <rect x="1210" y="400" width="170" height="230" fill="#0b1211" stroke="#3a453f" stroke-width="6"/>
+  <path d="M1065,400 L1065,630 M980,500 L1150,500 M980,565 L1150,565 M1295,400 L1295,630 M1210,500 L1380,500 M1210,565 L1380,565" stroke="#3a453f" stroke-width="4"/>
+</g>
+<!-- 檐下灯笼 -->
+<g>
+  <circle cx="930" cy="368" r="70" fill="url(#lan)" filter="url(#blur18)" opacity=".85"/>
+  <line x1="930" y1="318" x2="930" y2="346" stroke="#3b2d24" stroke-width="3"/>
+  <ellipse cx="930" cy="372" rx="26" ry="32" fill="#b8482c"/>
+  <ellipse cx="930" cy="372" rx="20" ry="28" fill="#d9683d" opacity=".85"/>
+  <path d="M906,358 Q930,372 954,358 M906,386 Q930,372 954,386" stroke="#f0b47c" stroke-width="2" fill="none" opacity=".5"/>
+  <line x1="930" y1="404" x2="930" y2="424" stroke="#8a5a3a" stroke-width="3"/>
+</g>
+<g>
+  <circle cx="1500" cy="300" r="80" fill="url(#lan)" filter="url(#blur18)" opacity=".8"/>
+  <line x1="1500" y1="236" x2="1500" y2="270" stroke="#3b2d24" stroke-width="3"/>
+  <ellipse cx="1500" cy="300" rx="28" ry="34" fill="#b8482c"/>
+  <ellipse cx="1500" cy="300" rx="22" ry="30" fill="#e0703f" opacity=".85"/>
+  <line x1="1500" y1="334" x2="1500" y2="356" stroke="#8a5a3a" stroke-width="3"/>
+</g>
+
+<!-- 地面与水面反光 -->
+<path d="M0,700 C300,676 700,700 1000,690 C1250,682 1450,700 1600,688 L1600,900 L0,900 Z" fill="url(#ground)"/>
+<g filter="url(#blur8)" opacity=".35">
+  <ellipse cx="930" cy="760" rx="40" ry="90" fill="#d9683d"/>
+  <ellipse cx="1500" cy="720" rx="34" ry="70" fill="#d9683d"/>
+  <ellipse cx="330" cy="780" rx="60" ry="110" fill="#2c3a36"/>
+</g>
+<path d="M120,720 Q400,700 760,716 M980,742 Q1260,720 1560,736" stroke="#33423d" stroke-width="2" fill="none" opacity=".35"/>
+<path d="M160,790 Q520,770 900,786 M1050,820 Q1330,800 1580,814" stroke="#26332f" stroke-width="2" fill="none" opacity=".3"/>
+
+<!-- 雾层 -->
+<g filter="url(#blur40)">
+  <ellipse cx="300" cy="690" rx="460" ry="90" fill="#b9c9c2" opacity=".16"/>
+  <ellipse cx="1100" cy="650" rx="520" ry="100" fill="#aebfb8" opacity=".14"/>
+  <ellipse cx="800" cy="780" rx="700" ry="110" fill="#c6d2cb" opacity=".10"/>
+</g>
+<g filter="url(#blur18)" opacity=".12">
+  <ellipse cx="620" cy="600" rx="280" ry="46" fill="#d6ded7"/>
+  <ellipse cx="1280" cy="580" rx="300" ry="40" fill="#d6ded7"/>
+</g>
+
+<!-- 前景枝影 -->
+<path d="M1580,180 C1500,240 1470,300 1452,380 M1470,300 C1430,286 1400,300 1382,330 M1500,250 C1540,236 1570,244 1590,270" stroke="#0a1110" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85"/>
+<path d="M60,330 C120,380 150,430 168,500 M150,430 C196,420 220,438 236,470" stroke="#0a1110" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
+
+<rect width="1600" height="900" filter="url(#grain)" opacity=".7"/>
+</svg>

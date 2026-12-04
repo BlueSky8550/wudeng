@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d1413"/><stop offset=".55" stop-color="#151d1a"/><stop offset="1" stop-color="#0a100f"/>
+  </linearGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2c4145"/><stop offset=".5" stop-color="#3d5352"/><stop offset="1" stop-color="#22302f"/>
+  </linearGradient>
+  <radialGradient id="candle"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".95"/>
+    <stop offset=".3" stop-color="#e8a65c" stop-opacity=".45"/><stop offset="1" stop-color="#d98a3a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2e2720"/><stop offset="1" stop-color="#17120e"/>
+  </linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#241d17"/><stop offset="1" stop-color="#0b0907"/>
+  </linearGradient>
+  <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="b24"><feGaussianBlur stdDeviation="24"/></filter>
+  <filter id="b60"><feGaussianBlur stdDeviation="60"/></filter>
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer>
+  </filter>
+</defs>
+
+<rect width="1600" height="900" fill="url(#room)"/>
+<!-- 后墙木饰与书架 -->
+<path d="M0,0 L1600,0 L1600,620 L0,620 Z" fill="#111816"/>
+<g opacity=".9">
+  <rect x="40" y="90" width="330" height="470" fill="#1a1510" stroke="#2e251b" stroke-width="6"/>
+  <rect x="62" y="112" width="286" height="426" fill="#0c0f0d"/>
+  <path d="M62,210 L348,210 M62,300 L348,300 M62,390 L348,390 M62,470 L348,470" stroke="#2b241b" stroke-width="8"/>
+  <g fill="#3a3f36">
+    <rect x="76" y="130" width="16" height="70"/><rect x="98" y="142" width="12" height="58"/><rect x="116" y="124" width="20" height="76"/>
+    <rect x="142" y="150" width="14" height="50"/><rect x="162" y="132" width="18" height="68"/><rect x="186" y="140" width="10" height="60"/>
+    <rect x="202" y="126" width="22" height="74"/><rect x="230" y="146" width="14" height="54"/><rect x="250" y="134" width="16" height="66"/>
+  </g>
+  <g fill="#43443a" opacity=".9">
+    <rect x="76" y="228" width="18" height="62"/><rect x="100" y="240" width="12" height="50"/><rect x="118" y="224" width="22" height="66"/>
+    <rect x="146" y="246" width="14" height="44"/><rect x="166" y="230" width="18" height="60"/><rect x="190" y="238" width="12" height="52"/>
+    <rect x="208" y="226" width="20" height="64"/><rect x="234" y="244" width="14" height="46"/><rect x="254" y="232" width="18" height="58"/>
+  </g>
+</g>
+
+<!-- 落地座钟 -->
+<g opacity=".95">
+  <path d="M430,180 L560,180 L560,760 L430,760 Z" fill="#1c1510" stroke="#33261a" stroke-width="5"/>
+  <path d="M452,205 L538,205 L538,760 L452,760 Z" fill="#0d0b08"/>
+  <circle cx="495" cy="290" r="52" fill="#0a0907" stroke="#4a3824" stroke-width="4"/>
+  <circle cx="495" cy="290" r="44" fill="#171310" stroke="#3a2c1c" stroke-width="2"/>
+  <path d="M495,290 L495,262 M495,290 L516,300" stroke="#b99a63" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="495" cy="290" r="4" fill="#b99a63"/>
+  <path d="M495,340 L495,610" stroke="#3a2c1c" stroke-width="3" opacity=".7"/>
+  <circle cx="495" cy="470" r="26" fill="#0d0b08" stroke="#4a3824" stroke-width="3"/>
+  <path d="M495,470 L495,452" stroke="#8a6f45" stroke-width="2"/>
+  <path d="M468,640 Q495,620 522,640 L518,700 Q495,716 472,700 Z" fill="#2a2015" opacity=".8"/>
+</g>
+
+<!-- 窗（朝江） -->
+<g>
+  <rect x="1080" y="120" width="430" height="470" fill="url(#win)"/>
+  <!-- 窗外雾 -->
+  <ellipse cx="1290" cy="380" rx="220" ry="120" fill="#8fa8a6" opacity=".18" filter="url(#b24)"/>
+  <ellipse cx="1230" cy="250" rx="180" ry="70" fill="#b6c6c1" opacity=".12" filter="url(#b24)"/>
+  <path d="M1080,520 C1170,500 1250,516 1330,500 C1410,484 1480,500 1510,490 L1510,590 L1080,590 Z" fill="#16211f" opacity=".6"/>
+  <!-- 窗框 -->
+  <rect x="1080" y="120" width="430" height="470" fill="none" stroke="#3d3224" stroke-width="16"/>
+  <path d="M1295,120 L1295,590 M1080,355 L1510,355" stroke="#3d3224" stroke-width="10"/>
+  <path d="M1150,120 L1150,590 M1235,120 L1235,590 M1355,120 L1355,590 M1440,120 L1440,590" stroke="#2a2318" stroke-width="4" opacity=".7"/>
+  <!-- 窗纸/帘 -->
+  <path d="M1060,120 L1110,120 L1110,600 L1060,580 Z" fill="#2e2a22" opacity=".7"/>
+  <path d="M1500,120 L1530,120 L1530,600 L1500,586 Z" fill="#2e2a22" opacity=".7"/>
+</g>
+
+<!-- 书桌 -->
+<g>
+  <path d="M600,600 L1230,600 L1260,650 L570,650 Z" fill="url(#wood)"/>
+  <path d="M570,650 L1260,650 L1260,700 L570,700 Z" fill="#1a1410"/>
+  <path d="M600,700 L640,700 L640,860 L600,860 Z" fill="#14100c"/>
+  <path d="M1190,700 L1230,700 L1230,860 L1190,860 Z" fill="#14100c"/>
+  <path d="M640,790 L1190,790 L1190,810 L640,810 Z" fill="#100d0a" opacity=".8"/>
+  <!-- 桌面反光 -->
+  <path d="M620,610 L1230,610 L1246,640 L600,640 Z" fill="#4a3a28" opacity=".18"/>
+</g>
+
+<!-- 桌上物件 -->
+<g>
+  <!-- 纸与信 -->
+  <path d="M740,590 L900,590 L915,616 L748,620 Z" fill="#c9bfa6" opacity=".85"/>
+  <path d="M760,596 L880,596 M760,604 L860,604" stroke="#6b6250" stroke-width="2" opacity=".7"/>
+  <path d="M930,592 L1040,592 L1050,618 L936,620 Z" fill="#cfc5aa" opacity=".7"/>
+  <!-- 茶壶 -->
+  <path d="M700,540 Q700,510 730,510 L770,510 Q800,510 800,540 L795,590 L705,590 Z" fill="#2f3a36"/>
+  <path d="M800,530 Q830,532 828,554 Q826,574 798,570" stroke="#2f3a36" stroke-width="10" fill="none"/>
+  <path d="M730,506 Q745,492 760,506" stroke="#2f3a36" stroke-width="8" fill="none"/>
+  <ellipse cx="750" cy="546" rx="26" ry="9" fill="#43524c" opacity=".6"/>
+  <!-- 两只茶杯 -->
+  <g>
+    <path d="M840,566 L890,566 L884,596 L846,596 Z" fill="#cfc7b2"/>
+    <path d="M890,572 Q906,574 902,586 Q898,596 884,592" stroke="#cfc7b2" stroke-width="5" fill="none"/>
+    <ellipse cx="865" cy="566" rx="24" ry="7" fill="#8d846d"/>
+  </g>
+  <g>
+    <path d="M980,566 L1030,566 L1024,596 L986,596 Z" fill="#cfc7b2"/>
+    <path d="M1030,572 Q1046,574 1042,586 Q1038,596 1024,592" stroke="#cfc7b2" stroke-width="5" fill="none"/>
+    <ellipse cx="1005" cy="566" rx="24" ry="7" fill="#5b5f55"/>
+  </g>
+  <!-- 药瓶 -->
+  <g>
+    <path d="M1090,536 L1122,536 L1122,590 L1090,590 Z" fill="#3f4a3e" opacity=".9"/>
+    <rect x="1096" y="522" width="20" height="16" fill="#2c342b"/>
+    <rect x="1096" y="558" width="20" height="22" fill="#c9c2a8" opacity=".5"/>
+  </g>
+  <!-- 未点的雾灯 -->
+  <g>
+    <path d="M1140,470 L1220,470 L1210,540 L1150,540 Z" fill="#2b2a22" stroke="#6b5a3a" stroke-width="4" opacity=".9"/>
+    <path d="M1150,540 L1210,540 L1204,566 L1156,566 Z" fill="#3a3528"/>
+    <path d="M1160,470 Q1180,436 1200,470" stroke="#6b5a3a" stroke-width="4" fill="none"/>
+    <path d="M1160,486 L1200,486 L1196,528 L1164,528 Z" fill="#1b1a14" opacity=".8"/>
+  </g>
+</g>
+
+<!-- 烛光 -->
+<g>
+  <circle cx="690" cy="500" r="180" fill="url(#candle)" filter="url(#b24)" opacity=".75"/>
+  <path d="M676,500 L704,500 L700,560 L680,560 Z" fill="#cfc2a0"/>
+  <path d="M690,488 Q682,470 690,454 Q698,470 690,488 Z" fill="#ffcf8e"/>
+  <circle cx="690" cy="462" r="26" fill="#ffbf78" opacity=".35" filter="url(#b8)"/>
+</g>
+
+<!-- 地面 -->
+<path d="M0,700 C400,676 900,700 1600,680 L1600,900 L0,900 Z" fill="url(#floor)"/>
+<g opacity=".22" filter="url(#b8)">
+  <ellipse cx="900" cy="780" rx="260" ry="60" fill="#8a6a3a"/>
+  <ellipse cx="690" cy="760" rx="120" ry="40" fill="#c08a44"/>
+</g>
+
+<!-- 氛围雾 -->
+<g filter="url(#b60)" opacity=".18">
+  <ellipse cx="1250" cy="640" rx="420" ry="100" fill="#c8d4ce"/>
+  <ellipse cx="500" cy="740" rx="360" ry="80" fill="#aebbb4"/>
+</g>
+
+<rect width="1600" height="900" filter="url(#grain)" opacity=".7"/>
+</svg>

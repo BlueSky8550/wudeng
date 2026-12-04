@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾灯 · 人物立绘</title>
+<style>
+  :root{--gold:#c9a86a;--paper:#e9e1d1;--line:rgba(201,168,106,.22);}
+  *{box-sizing:border-box;}
+  body{margin:0;background:radial-gradient(ellipse at 50% 0%,#16211f,#070b0c 70%);
+    color:var(--paper);font-family:"Noto Serif SC","Songti SC",serif;min-height:100vh;}
+  header{text-align:center;padding:46px 20px 10px;}
+  h1{font-size:34px;letter-spacing:.4em;color:#efe6d2;font-weight:400;margin:0 0 10px;text-indent:.4em;}
+  .sub{font-size:12px;letter-spacing:.35em;color:#7d8a88;}
+  .grid{max-width:1280px;margin:34px auto 80px;padding:0 26px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+  .card{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.18));
+    overflow:hidden;}
+  .card img{display:block;width:100%;height:460px;object-fit:cover;object-position:50% 8%;
+    filter:drop-shadow(0 10px 30px rgba(0,0,0,.5)) contrast(1.05) brightness(.96);}
+  .meta{padding:14px 18px 18px;border-top:1px solid var(--line);}
+  .name{color:var(--gold);font-size:17px;letter-spacing:.14em;}
+  .role{font-size:11px;color:#6f8a86;letter-spacing:.08em;margin-top:5px;}
+  .desc{font-size:12px;line-height:1.85;color:#9aa5a1;margin-top:9px;}
+  .hint{text-align:center;font-size:12px;color:#5f6b68;letter-spacing:.1em;padding-bottom:50px;}
+  .back{display:block;width:max-content;margin:0 auto 40px;padding:10px 26px;border:1px solid var(--line);
+    color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.25em;}
+  .back:hover{background:rgba(201,168,106,.06);}
+</style>
+</head>
+<body>
+<header>
+  <h1>雾 灯</h1>
+  <div class="sub">水 墨 剪 影 版</div>
+</header>
+<div class="grid" id="grid"></div>
+<a class="back" href="index.html">进入游戏</a>
+<div class="hint">立绘为内置 SVG 矢量绘制，不依赖外部图片。若日后生成 AI 插画，同名 .png 放入 assets/ 会自动优先使用。</div>
+<script>
+const PEOPLE = [
+  ['zhiwei','沈知微','沈家幼女 · 十六岁 · 玩家','短波波头、学生裙、旧相机。全家的旁观者，也是唯一想说出真相的人。'],
+  ['yanzhi','沈砚之','沈家长子 · 三十二岁','金丝眼镜、长衫外披西装。疲惫、克制，撑着一个正在漏水的家。'],
+  ['liu','柳氏','沈家二姨太 · 二十八岁','酒红旗袍、珍珠耳环、发髻。冷艳，也最先对这个家动手。'],
+  ['fubo','福伯','沈家管家 · 六十一岁','灰白鬓发、长衫、提灯。守了沈家四十年，也守着一个秘密。'],
+  ['jingren','周敬仁','沈家私人医生 · 四十五岁','圆框眼镜、西装、药箱。体面是他最后的防线。'],
+  ['yuzan','沈玉簪 / 林雾','表小姐 · 二十岁','素色旗袍、齐耳短发。从雾里来，也为雾里的人而来。']
+];
+const grid = document.getElementById('grid');
+for (const [img,name,role,desc] of PEOPLE) {
+  const d = document.createElement('div');
+  d.className = 'card';
+  d.innerHTML = `<img src="assets/port_${img}.svg" alt="${name}">
+    <div class="meta"><div class="name">${name}</div><div class="role">${role}</div><div class="desc">${desc}</div></div>`;
+  grid.appendChild(d);
+}
+</script>
+</body>
+</html>

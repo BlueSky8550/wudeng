@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="hallbg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0b1010"/><stop offset=".5" stop-color="#141a17"/><stop offset="1" stop-color="#080c0b"/>
+  </linearGradient>
+  <linearGradient id="pillar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2a1714"/><stop offset=".5" stop-color="#4a241d"/><stop offset="1" stop-color="#1c0f0d"/>
+  </linearGradient>
+  <radialGradient id="cand"><stop offset="0" stop-color="#ffe3b0" stop-opacity=".95"/>
+    <stop offset=".3" stop-color="#e8a35a" stop-opacity=".4"/><stop offset="1" stop-color="#c57a36" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#d9d5c6"/><stop offset="1" stop-color="#8f9188"/>
+  </linearGradient>
+  <linearGradient id="coffin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3b1c17"/><stop offset=".5" stop-color="#26110e"/><stop offset="1" stop-color="#140907"/>
+  </linearGradient>
+  <filter id="b10"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="b30"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="b70"><feGaussianBlur stdDeviation="70"/></filter>
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer>
+  </filter>
+</defs>
+
+<rect width="1600" height="900" fill="url(#hallbg)"/>
+
+<!-- 屋顶与横梁 -->
+<path d="M0,0 L1600,0 L1600,120 L0,120 Z" fill="#080c0b"/>
+<path d="M0,120 L1600,120 L1600,150 L0,150 Z" fill="#1d1310"/>
+<path d="M120,150 L160,150 L160,760 L120,760 Z" fill="url(#pillar)"/>
+<path d="M1440,150 L1480,150 L1480,760 L1440,760 Z" fill="url(#pillar)"/>
+<path d="M0,150 L1600,150" stroke="#3a241c" stroke-width="6" opacity=".5"/>
+
+<!-- 后墙 -->
+<path d="M160,150 L1440,150 L1440,700 L160,700 Z" fill="#121715"/>
+<path d="M180,170 L1420,170 L1420,690 L180,690 Z" fill="none" stroke="#2c211a" stroke-width="3" opacity=".6"/>
+
+<!-- 两侧白幡 -->
+<g opacity=".85">
+  <path d="M300,150 L340,150 L336,620 L300,640 Z" fill="url(#cloth)"/>
+  <path d="M1260,150 L1300,150 L1300,640 L1264,620 Z" fill="url(#cloth)"/>
+  <path d="M310,190 L330,190 M310,250 L330,250 M310,310 L330,310 M310,370 L330,370 M310,430 L330,430" stroke="#6f7168" stroke-width="2" opacity=".5"/>
+  <path d="M1270,190 L1290,190 M1270,250 L1290,250 M1270,310 L1290,310 M1270,370 L1290,370 M1270,430 L1290,430" stroke="#6f7168" stroke-width="2" opacity=".5"/>
+</g>
+
+<!-- 白色挽联 -->
+<path d="M560,180 L620,180 L618,560 L562,570 Z" fill="#c9c5b6" opacity=".75"/>
+<path d="M980,180 L1040,180 L1040,570 L982,560 Z" fill="#c9c5b6" opacity=".75"/>
+<path d="M580,220 L600,220 M580,260 L600,260 M580,300 L600,300 M580,340 L600,340" stroke="#5d5f57" stroke-width="3" opacity=".45"/>
+<path d="M1000,220 L1020,220 M1000,260 L1020,260 M1000,300 L1020,300 M1000,340 L1020,340" stroke="#5d5f57" stroke-width="3" opacity=".45"/>
+
+<!-- 灵位与供桌 -->
+<g>
+  <path d="M680,360 L920,360 L920,470 L680,470 Z" fill="#1a1310" stroke="#4a3324" stroke-width="5"/>
+  <path d="M730,390 L870,390 L870,430 L730,430 Z" fill="#0b0f0e"/>
+  <path d="M800,340 L800,360" stroke="#4a3324" stroke-width="4"/>
+  <path d="M640,540 L960,540 L980,700 L620,700 Z" fill="#1b1310"/>
+  <path d="M660,560 L940,560 L954,680 L646,680 Z" fill="#241a15"/>
+</g>
+
+<!-- 棺 -->
+<g>
+  <path d="M540,620 L1060,620 L1000,790 L600,790 Z" fill="url(#coffin)" stroke="#4a2a20" stroke-width="4"/>
+  <path d="M580,650 L1020,650 L976,762 L624,762 Z" fill="#120806" opacity=".7"/>
+  <path d="M560,640 Q800,610 1040,640" stroke="#5a3326" stroke-width="4" fill="none" opacity=".7"/>
+  <path d="M520,780 L1080,780 L1080,808 L520,808 Z" fill="#0c0806"/>
+</g>
+<!-- 棺上白布 -->
+<path d="M560,620 Q800,596 1040,620 L1020,700 Q800,680 580,700 Z" fill="#cfccbd" opacity=".55"/>
+
+<!-- 蜡烛与供品 -->
+<g>
+  <circle cx="700" cy="540" r="120" fill="url(#cand)" filter="url(#b30)" opacity=".65"/>
+  <circle cx="900" cy="540" r="120" fill="url(#cand)" filter="url(#b30)" opacity=".65"/>
+  <path d="M690,500 L710,500 L708,560 L692,560 Z" fill="#c9bfa4"/>
+  <path d="M700,486 Q693,470 700,454 Q707,470 700,486 Z" fill="#ffd196"/>
+  <path d="M890,500 L910,500 L908,560 L892,560 Z" fill="#c9bfa4"/>
+  <path d="M900,486 Q893,470 900,454 Q907,470 900,486 Z" fill="#ffd196"/>
+  <!-- 香炉与香 -->
+  <path d="M760,560 L840,560 L830,600 L770,600 Z" fill="#2f2a20"/>
+  <path d="M780,560 L780,500 M800,560 L800,492 M820,560 L820,504" stroke="#8a5a3a" stroke-width="3"/>
+  <circle cx="780" cy="498" r="3" fill="#e8804a"/>
+  <circle cx="800" cy="490" r="3" fill="#e8804a"/>
+  <circle cx="820" cy="502" r="3" fill="#e8804a"/>
+</g>
+
+<!-- 烟 -->
+<g filter="url(#b10)" opacity=".22" fill="none" stroke="#c9cec6" stroke-width="6">
+  <path d="M800,470 C770,420 830,390 800,340 C775,300 820,270 800,230"/>
+  <path d="M760,470 C740,430 780,410 760,370 C745,340 775,320 760,290"/>
+</g>
+
+<!-- 地面 -->
+<path d="M0,700 L1600,700 L1600,900 L0,900 Z" fill="#0a0d0c"/>
+<g opacity=".28" filter="url(#b10)">
+  <ellipse cx="800" cy="800" rx="420" ry="80" fill="#c07a3a"/>
+</g>
+<path d="M0,760 L1600,760 M0,820 L1600,820" stroke="#1e2522" stroke-width="2" opacity=".6"/>
+
+<!-- 整体雾 -->
+<g filter="url(#b70)" opacity=".16">
+  <ellipse cx="800" cy="700" rx="700" ry="120" fill="#b8c4bd"/>
+  <ellipse cx="300" cy="600" rx="360" ry="90" fill="#aab8b1"/>
+</g>
+
+<rect width="1600" height="900" filter="url(#grain)" opacity=".7"/>
+</svg>
