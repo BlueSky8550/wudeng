@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>雾灯 · 沈宅谜案</title>
 <style>
   :root{
@@ -19,9 +19,9 @@
   *{box-sizing:border-box;}
   html,body{height:100%;margin:0;background:var(--ink);color:var(--paper);
     font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
-    overflow:hidden;-webkit-font-smoothing:antialiased;}
-  button{font-family:inherit;color:inherit;cursor:pointer;}
-  #app{position:fixed;inset:0;overflow:hidden;}
+    overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;}
+  button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation;}
+  #app{position:fixed;inset:0;height:100dvh;overflow:hidden;}
   .bgLayer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     opacity:0;transition:opacity 1.4s ease;filter:grayscale(.35) saturate(.55) brightness(.6) contrast(1.06) sepia(.1);z-index:0;}
   .bgLayer.on{opacity:1;}
@@ -213,22 +213,78 @@
   .toast small{display:block;color:var(--gold-dim);font-size:10px;letter-spacing:.22em;margin-bottom:2px;}
   @keyframes tin{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
 
+  /* ---------- Mobile / portrait phones ---------- */
   @media (max-width:720px){
-    #dialogueWrap{left:0;right:0;bottom:0;min-height:34vh;padding:22px 20px 34px;border-left:none;border-right:none;}
-    #portrait{left:-6%;bottom:20vh;height:76vh;opacity:.9;}
-    #choices{bottom:calc(34vh + 10px);width:92vw;}
-    #choices button{font-size:13.5px;padding:11px 16px;}
-    #hud{padding:10px 12px;}
+    /* 纵向弹性布局：立绘占剩余空间，选项与对话框依次排到底部 */
+    #app{display:flex;flex-direction:column;}
+    #titleScreen,#cardScreen,#modal,#endingScreen{height:100dvh;}
+    #stage{position:relative;inset:auto;flex:1 1 auto;min-height:0;width:100%;
+      display:flex;align-items:flex-end;justify-content:center;padding-top:52px;}
+    #stage:before{left:0;width:100%;}
+    #portrait{position:relative;left:auto;right:auto;bottom:auto;
+      flex:0 0 auto;height:100%;width:auto;max-width:none;max-height:100%;
+      object-fit:contain;object-position:center bottom;
+      margin-bottom:-8px;transform:none;}
+    #portrait.on{transform:none;}
+    #dialogueWrap{position:relative;left:auto;right:auto;bottom:auto;
+      width:100%;min-height:0;
+      padding:19px 18px calc(24px + env(safe-area-inset-bottom,0px));
+      border-left:none;border-right:none;border-bottom:none;flex:0 0 auto;z-index:10;}
+    #dialogue{font-size:15.5px;line-height:1.95;min-height:0;}
+    #namePlate{top:-15px;left:16px;font-size:13px;padding:3px 16px;letter-spacing:.22em;}
+    #hint{right:14px;bottom:calc(9px + env(safe-area-inset-bottom,0px));}
+    #choices{position:relative;left:auto;bottom:auto;transform:none;
+      width:auto;margin:0 10px 20px;flex:0 0 auto;max-height:36dvh;overflow-y:auto;}
+    #choices:empty{display:none;}
+    #choices button{font-size:14px;line-height:1.6;padding:11px 14px;letter-spacing:.04em;}
+    #hud{padding:calc(9px + env(safe-area-inset-top,0px)) 10px 9px;gap:8px;}
     .hud-left{display:none;}
-    .hud-right button{font-size:10.5px;padding:6px 9px;}
+    .hud-right{gap:6px;}
+    .hud-right button{font-size:10.5px;padding:6px 9px;letter-spacing:.08em;}
+
+    /* 弹层铺满手机屏幕，内容区独立滚动 */
+    #modal{padding:0;}
+    .panel{width:100%;height:100dvh;max-height:100dvh;border-left:none;border-right:none;}
+    .panel:before{inset:5px;}
+    .panel-head{padding:calc(10px + env(safe-area-inset-top,0px)) 12px 8px;gap:5px;}
+    .panel-title{flex:1 1 100%;margin:0 0 2px;font-size:11px;letter-spacing:.28em;}
+    .tab{padding:7px 10px;font-size:12px;letter-spacing:.1em;}
+    .panel-close{margin-left:auto;padding:6px 10px;font-size:12px;}
+    .panel-body{padding:16px 14px calc(22px + env(safe-area-inset-bottom,0px));}
     .person{grid-template-columns:minmax(112px,34%) minmax(0,1fr);gap:12px;padding:12px;min-height:0;}
     .person img{height:220px;}
+    table.tl{display:block;font-size:12.5px;}
+    table.tl thead{display:none;}
+    table.tl tbody,table.tl tr,table.tl td{display:block;width:100%;}
+    table.tl tr{margin-bottom:10px;padding:10px 12px;border:1px solid rgba(201,168,106,.14);
+      background:rgba(255,255,255,.018);}
+    table.tl td{padding:2px 0;border:none;line-height:1.75;}
+    table.tl td:before{content:attr(data-label);display:block;margin-bottom:2px;
+      font-size:10px;letter-spacing:.22em;color:var(--gold-dim);}
+    table.tl td.who{font-size:15px;letter-spacing:.12em;}
+    table.tl td.flaw{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(201,168,106,.16);}
+    #endingInner{padding:8vh 20px 12vh;}
+    #toast{top:calc(62px + env(safe-area-inset-top,0px));left:10px;right:10px;align-items:flex-end;}
+    .toast{max-width:100%;font-size:12px;padding:9px 13px;}
   }
   @media (max-width:420px){
+    #dialogue{font-size:15px;line-height:1.9;}
     .person{grid-template-columns:100px minmax(0,1fr);gap:10px;padding:10px;}
     .person img{height:180px;}
     .person .p-name{font-size:15px;}
     .person .p-bio,.person .p-secret{font-size:11.5px;}
+  }
+  /* ---------- 横屏手机 ---------- */
+  @media (max-height:520px) and (orientation:landscape){
+    #stage{padding-top:38px;}
+    #dialogueWrap{padding:13px 18px calc(15px + env(safe-area-inset-bottom,0px));}
+    #dialogue{font-size:13.5px;line-height:1.7;}
+    #namePlate{top:-12px;font-size:11px;padding:2px 12px;}
+    #choices{margin:0 8px 6px;max-height:42dvh;}
+    #choices button{font-size:12px;padding:7px 12px;}
+    #hud{padding:6px 10px;}
+    .hud-right button{font-size:10px;padding:5px 8px;}
+    #endingInner{padding:6vh 20px 8vh;}
   }
 </style>
 </head>
@@ -686,8 +742,8 @@ function renderPanel(){
       + '<table class="tl"><thead><tr><th>人</th><th>他们的说法</th><th>破绽</th></tr></thead><tbody>';
     TIMELINE.forEach(r=>{
       const got = has(r.req);
-      html += '<tr><td class="who">'+r.who+'</td><td>'+escapeHtml(r.claim)+'</td>'
-        + '<td class="flaw">'+(got?escapeHtml(r.flaw):'<span class="unknown">—— 证据不足 ——</span>')+'</td></tr>';
+      html += '<tr><td class="who" data-label="人">'+r.who+'</td><td data-label="他们的说法">'+escapeHtml(r.claim)+'</td>'
+        + '<td class="flaw" data-label="破绽">'+(got?escapeHtml(r.flaw):'<span class="unknown">—— 证据不足 ——</span>')+'</td></tr>';
     });
     html += '</tbody></table>';
     body.innerHTML = html;
